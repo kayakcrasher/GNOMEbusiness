@@ -263,6 +263,29 @@ class LumberYard:
                 ),
             ))
 
+    def remove_log(
+        self,
+        log_id: str,
+    ) -> int:
+        """Remove every board (and its embeddings) cut from one log."""
+
+        with self._connection:
+            self._connection.execute("""
+                DELETE FROM board_embeddings
+                WHERE board_id IN (
+                    SELECT board_id
+                    FROM boards
+                    WHERE log_id = ?
+                )
+            """, (log_id,))
+
+            cursor = self._connection.execute("""
+                DELETE FROM boards
+                WHERE log_id = ?
+            """, (log_id,))
+
+        return cursor.rowcount
+
     def get_embedding(
         self,
         board_id: str,

@@ -91,12 +91,16 @@ class MillReport:
 
 
 class MillPipeline:
-    """Move logs through GNOMEdata's processing machinery."""
+    """Move logs through GNOMEdata's processing machinery.
+
+    With no embedder, boards are stored and graded for lexical search
+    only; nothing is placed in vector space.
+    """
 
     def __init__(
         self,
         yard: LumberYard,
-        embedder: Embedder,
+        embedder: Embedder | None,
         board_size: int = 800,
         overlap: int = 120,
         embed_review: bool = True,
@@ -147,7 +151,7 @@ class MillPipeline:
                 inspection,
             )
 
-            should_embed = (
+            should_embed = self.embedder is not None and (
                 inspection.grade == Grade.ACCEPT
                 or (
                     inspection.grade == Grade.REVIEW
