@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# SMASH launcher: works from any directory, on Termux or a regular Linux/macOS shell.
+# Loads settings from .env in the repository root when present.
+set -e
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+if [ -f .env ]; then
+    set -a
+    . ./.env
+    set +a
+fi
+
+PYTHON="${PYTHON:-$(command -v python3 || command -v python)}"
+exec "$PYTHON" -m app.smash "$@"
