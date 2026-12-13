@@ -1,5 +1,6 @@
 
 # Local runtime and secrets
+.venv/
 __pycache__/
 *.pyc
 data/

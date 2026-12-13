@@ -16,6 +16,12 @@ cp .env.example .env
 python -m pytest -q
 ```
 
+To run Leadkeeper on its own, start `python -m uvicorn app.main:app --port 8002`.
+The `/leadkeeper/process` endpoint stores and classifies leads and drafts
+replies. It uses GNOMEdata when reachable and falls back to rule-based drafts
+when the knowledge service is offline. You can also run the API from the
+[combined GNOMEbusiness checkout](https://github.com/kayakcrasher/GNOMEbusiness).
+
 ## Run the whole stack
 
 Put the three repos side by side, then use one terminal per service.

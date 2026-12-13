@@ -1,3 +1,5 @@
+import httpx
+
 from app.agent import analyze_lead, draft_grounded_response
 from app.database import add_lead
 from app.decisions import decide_next_action
@@ -16,29 +18,31 @@ def process_lead(
 
     client = knowledge_client or GNOMEdataClient()
 
-    knowledge = client.query(
-        lead.message,
-        collection_id=collection_id,
-    )
+    try:
+        knowledge = client.query(lead.message, collection_id=collection_id)
+    except httpx.RequestError:
+        knowledge = None
+
+    answer = knowledge.answer if knowledge else None
 
     analysis = analyze_lead(lead.message)
 
     decision = decide_next_action(
         analysis,
-        knowledge.answer,
+        answer,
     )
 
     draft = draft_grounded_response(
         lead.name,
         lead.message,
-        knowledge.answer,
+        answer,
     )
 
     return LeadkeeperResult(
         lead=stored_lead,
         draft_response=draft,
-        knowledge_answer=knowledge.answer,
-        evidence=knowledge.evidence,
+        knowledge_answer=answer,
+        evidence=knowledge.evidence if knowledge else [],
         decision={
             "action": decision.action,
             "reason": decision.reason,

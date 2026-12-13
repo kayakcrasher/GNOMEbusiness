@@ -1,0 +1,2 @@
+-r GNOMEdata/requirements.txt
+-r GNOMEagents/requirements.txt
