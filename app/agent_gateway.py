@@ -16,6 +16,8 @@ SCOPES = {
     "appointments:read",
     "proposals:create",
     "jobs:work",
+    "board:read",
+    "board:write",
 }
 
 
