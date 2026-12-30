@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   font-family: Inter, system-ui, sans-serif;
-  background: #06120d;
-  color: #eef7ec;
+  background: #060a12;
+  color: #ecf2f7;
 }
 
 * { box-sizing: border-box; }
@@ -14,10 +14,10 @@ body {
   background:
     radial-gradient(
       ellipse at 75% 30%,
-      rgba(22, 125, 80, .19),
+      rgba(22, 61, 125, .19),
       transparent 45%
     ),
-    linear-gradient(145deg, #07160f, #030a07);
+    linear-gradient(145deg, #070d16, #03060a);
 }
 
 .forest-glow {
@@ -27,7 +27,7 @@ body {
   background:
     radial-gradient(
       circle at 12% 80%,
-      rgba(46, 201, 119, .12),
+      rgba(46, 108, 201, .12),
       transparent 35%
     );
 }
@@ -38,10 +38,10 @@ body {
   opacity: .12;
   pointer-events: none;
   background-image:
-    linear-gradient(#46e79a 1px, transparent 1px),
+    linear-gradient(#4684e7 1px, transparent 1px),
     linear-gradient(
       90deg,
-      #46e79a 1px,
+      #4684e7 1px,
       transparent 1px
     );
   background-size: 65px 65px;
@@ -69,18 +69,18 @@ body {
   font-size: 25px;
   font-weight: 900;
   letter-spacing: -1px;
-  color: #e7c477;
+  color: #77c5e7;
 }
 
 .brand span:last-child {
-  color: #f1f8f0;
+  color: #f0f4f8;
 }
 
 .brand-icon { margin-right: 8px; }
 
 .system-label {
   margin-top: 70px;
-  color: #76e7a6;
+  color: #76a4e7;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 800;
@@ -91,8 +91,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #57ffa5;
-  box-shadow: 0 0 15px #57ffa5;
+  background: #579aff;
+  box-shadow: 0 0 15px #579aff;
   margin-right: 9px;
 }
 
@@ -106,20 +106,20 @@ body {
 
 .identity h1 span {
   display: block;
-  color: #63f0a2;
-  text-shadow: 0 0 35px rgba(69, 243, 151, .25);
+  color: #639cf0;
+  text-shadow: 0 0 35px rgba(69, 138, 243, .25);
 }
 
 .identity > p {
   max-width: 470px;
-  color: #a9c1b2;
+  color: #a9b3c1;
   line-height: 1.8;
 }
 
 .network {
   margin-top: 45px;
   max-width: 440px;
-  border-top: 1px solid #244b36;
+  border-top: 1px solid #24344b;
 }
 
 .network div {
@@ -127,27 +127,27 @@ body {
   align-items: center;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid #244b36;
+  border-bottom: 1px solid #24344b;
   font-size: 14px;
 }
 
 .network div span {
-  color: #69e4a0;
+  color: #699be4;
   font-family: monospace;
 }
 
 .network b {
   margin-left: auto;
-  color: #b99d64;
+  color: #649fb9;
   font-size: 10px;
   letter-spacing: 1px;
 }
 
 .login-card {
   padding: 40px;
-  border: 1px solid rgba(116, 245, 161, .23);
+  border: 1px solid rgba(116, 171, 245, .23);
   border-radius: 24px;
-  background: rgba(12, 35, 24, .8);
+  background: rgba(12, 21, 35, .8);
   backdrop-filter: blur(24px);
   box-shadow:
     0 30px 90px rgba(0, 0, 0, .45),
@@ -158,7 +158,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #70e7a2;
+  color: #70a1e7;
   font-size: 11px;
   letter-spacing: 2px;
 }
@@ -168,7 +168,7 @@ body {
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #43885d;
+  border: 1px solid #436088;
   border-radius: 12px;
   font-size: 25px;
 }
@@ -180,7 +180,7 @@ body {
 }
 
 .subtitle {
-  color: #9bb5a6;
+  color: #9ba6b5;
   margin-bottom: 30px;
 }
 
@@ -193,24 +193,24 @@ body {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #a3c6b0;
+  color: #a3b2c6;
   margin-top: 12px;
 }
 
 #login-form input {
   width: 100%;
   padding: 16px;
-  border: 1px solid #355642;
+  border: 1px solid #354356;
   border-radius: 12px;
-  background: rgba(3, 17, 10, .8);
+  background: rgba(3, 8, 17, .8);
   color: white;
   font: inherit;
   outline: none;
 }
 
 #login-form input:focus {
-  border-color: #66ef9f;
-  box-shadow: 0 0 0 3px rgba(91, 240, 154, .12);
+  border-color: #669fef;
+  box-shadow: 0 0 0 3px rgba(91, 152, 240, .12);
 }
 
 #login-button {
@@ -221,8 +221,8 @@ body {
   padding: 18px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(110deg, #52e48c, #9affbd);
-  color: #092014;
+  background: linear-gradient(110deg, #528fe4, #9ac5ff);
+  color: #091220;
   font-weight: 900;
   letter-spacing: .7px;
   cursor: pointer;
@@ -246,22 +246,22 @@ body {
   gap: 5px;
   padding-top: 22px;
   margin-top: 15px;
-  border-top: 1px solid #244432;
-  color: #91aa99;
+  border-top: 1px solid #243144;
+  color: #919caa;
   font-size: 9px;
   letter-spacing: 1px;
 }
 
 .card-footer span:last-child {
   margin-left: auto;
-  color: #b99d64;
+  color: #649fb9;
 }
 
 footer {
   position: relative;
   text-align: center;
   padding: 20px;
-  color: #688875;
+  color: #687588;
   font-size: 10px;
   letter-spacing: 2px;
 }
