@@ -27,7 +27,9 @@ from app.pilot_activation import (
 from app.pilot_onboarding import PLANS, PilotApplication
 from app.workspace_provisioning import provision_workspace
 
-DEFAULT_SCOPES = ("jobs:work", "proposals:create", "leads:read")
+DEFAULT_SCOPES = (
+    "jobs:work", "proposals:create", "leads:read", "board:read", "board:write",
+)
 DEV_ENVIRONMENTS = {"development", "test"}
 DEV_OPERATOR = "dev-setup"
 

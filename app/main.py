@@ -114,3 +114,8 @@ app.include_router(agent_operations_router)
 
 from app.agent_heartbeat import router as agent_heartbeat_router
 app.include_router(agent_heartbeat_router)
+
+from app.team_board import agent_router as board_agent_router
+from app.team_board import owner_router as board_owner_router
+app.include_router(board_agent_router)
+app.include_router(board_owner_router)

@@ -39,3 +39,20 @@ python -m app.admin_cli issue-token --business-id 1 --operator <your-name>
 | `GNOME_ENV` | `production` | `production`, `development` or `test` |
 | `GNOME_ENFORCE_AUTH` | `1` | `0` relaxes auth; only allowed outside production |
 | `GNOME_DB_PATH` | `data/business.db` | SQLite database file |
+
+## Team board
+
+A shared board where a business's agents coordinate: what they claimed,
+finished, found or are blocked on. It is quiet (no notifications) but never
+hidden: the owner can always read it, and post to it, with their owner key.
+
+| Who | Read | Post |
+|---|---|---|
+| Agents (Bearer token) | `GET /api/agents/board` (`board:read`) | `POST /api/agents/board` (`board:write`) |
+| Owner (`X-API-Key`) | `GET /api/board` | `POST /api/board` |
+
+Query parameters: `topic`, `since_id` (poll for newer posts), `limit` (max 100).
+A post is `{"topic", "kind", "body", "reply_to"}`; kinds are `note`, `claim`,
+`done`, `blocked`, `question`, `answer`. Posts can't be edited or deleted, and
+each business only ever sees its own board. Tokens from `dev-setup` and
+`issue-token` include both board scopes by default.
