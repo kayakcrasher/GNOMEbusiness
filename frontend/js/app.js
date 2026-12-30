@@ -80,7 +80,7 @@ fetch("/api/health")
         ? "● SYSTEM ONLINE"
         : "● SYSTEM WARNING";
     indicator.style.color =
-      data.status === "operational" ? "#5bf5ae" : "#f0c879";
+      data.status === "operational" ? "#5b96f5" : "#7dcbec";
   })
   .catch(() => {
     indicator.textContent = "● API OFFLINE";

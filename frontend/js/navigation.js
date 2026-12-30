@@ -47,7 +47,7 @@
         <span class="pill">Coming Next</span>
       </div>
       <p>
-        Your outreach command center will manage
+        Outreach will manage
         prospect messages, drafts, and campaigns.
       </p>
     `;
